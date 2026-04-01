@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 224 12% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 12% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 12% 15%;
+    --primary: 215 60% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 215 55% 92%;
+    --secondary: 220 15% 94%;
+    --secondary-foreground: 224 12% 25%;
+    --muted: 220 12% 92%;
+    --muted-foreground: 220 8% 46%;
+    --accent: 24 90% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 55% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 215 60% 42%;
+    --radius: 1rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 215 60% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 215 60% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: 20px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100dvh;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  .age-btn {
+    @apply flex items-center justify-center rounded-2xl font-bold transition-all duration-200 active:scale-[0.97] select-none;
+    min-height: 60px;
+    font-size: 1.1rem;
+    padding: 16px 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .age-btn:active {
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .age-card {
+    @apply bg-card p-5 transition-all duration-200;
+    border-radius: 1.125rem;
+    border: 1px solid transparent;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .age-input {
+    @apply w-full bg-secondary/50 px-5 py-4 text-lg outline-none transition-all duration-200;
+    font-size: 1.1rem;
+    min-height: 56px;
+    border-radius: 1rem;
+    border: 2px solid transparent;
+  }
+  .age-input:focus {
+    border-color: hsl(var(--primary));
+    background: white;
+    box-shadow: 0 0 0 4px hsl(var(--primary) / 0.08);
+  }
+  .page-container {
+    @apply min-h-screen pb-28;
+  }
+  .page-header {
+    @apply sticky top-0 z-30;
+    background: hsl(var(--background) / 0.85);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid hsl(var(--border) / 0.6);
+  }
+  .stat-number {
+    @apply font-bold text-3xl tracking-tight;
+  }
+  .tab-active {
+    @apply text-primary font-bold border-b-3 border-primary;
+  }
+  .tab-inactive {
+    @apply text-muted-foreground font-medium;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 0; height: 0; }
